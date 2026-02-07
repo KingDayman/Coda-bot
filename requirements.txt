@@ -1,0 +1,72 @@
+# Coda Agent - Python Dependencies
+
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+python-dotenv==1.0.0
+
+# AI & LLM
+anthropic==0.7.8
+langchain==0.1.0
+langchain-anthropic==0.1.0
+
+# Database
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+alembic==1.12.1
+
+# Vector Database
+chromadb==0.4.18
+# Alternative: pinecone-client==2.2.4
+
+# Blockchain
+web3==6.11.3
+eth-account==0.10.0
+py-solc-x==2.0.2
+
+# Social/API
+aiohttp==3.9.1
+requests==2.31.0
+httpx==0.25.2
+
+# Scheduling
+apscheduler==3.10.4
+
+# Caching
+redis==5.0.1
+hiredis==2.2.3
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+pyyaml==6.0.1
+
+# Cryptography
+cryptography==41.0.7
+eth-keys==0.4.0
+
+# Monitoring & Logging
+sentry-sdk==1.38.0
+loguru==0.7.2
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Image Generation (for NFTs)
+pillow==10.1.0
+# Optional: stability-sdk==0.8.4
+
+# IPFS (for NFT storage)
+ipfshttpclient==0.8.0a2
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+
+# Development
+black==23.12.0
+flake8==6.1.0
+mypy==1.7.1

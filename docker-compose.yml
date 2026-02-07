@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  coda:
+    build: .
+    container_name: coda-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - coda-network
+    depends_on:
+      - postgres
+      - redis
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: coda-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: coda_db
+      POSTGRES_USER: coda
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - coda-network
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    container_name: coda-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks:
+      - coda-network
+    ports:
+      - "6379:6379"
+
+networks:
+  coda-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
